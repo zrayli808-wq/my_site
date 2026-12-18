@@ -1,7 +1,7 @@
 const {hostname,pathname,search,hash}=location
 const root=pathname==='/'||pathname==='/index.html'
 if(root && hostname==='lab.zrayswrld8.cn'){
-  location.replace('https://zray-states-of-me.palehedgehog2.chatgpt.site/lab/index.html'+search+hash)
+  location.replace('https://ecolab.zrayswrld8.cn/'+search+hash)
 }else if(root && /^(music|portfolio)\.zrayswrld8\.cn$/.test(hostname)){
   location.replace((hostname.startsWith('music.')?'/music':'/design')+search+hash)
 }else if(root&&!new URLSearchParams(search).has('scroll')&&!new URLSearchParams(search).has('classic')){
@@ -10,8 +10,8 @@ if(root && hostname==='lab.zrayswrld8.cn'){
   document.head.append(style)
   document.body.removeAttribute('style')
   document.body.className='quiet'
-  document.body.innerHTML="<canvas id=air style=\"pointer-events:none\"></canvas><canvas id=scene></canvas><canvas id=intro width=640 height=640></canvas>\n<header><button id=brand title=\"重播开场\"><img src=/wrld/logo.png>ZRay’s Wrld</button><nav></nav><a id=\"lab\" href=\"https://zray-states-of-me.palehedgehog2.chatgpt.site/lab/index.html\">Eco Lab ↗</a></header><div id=\"go\"></div>\n<footer><div id=num></div><div id=hint>拖动旋转　·　滚动切换</div><div id=ctrl><button id=audio hidden title=\"节拍试听\">♫</button><button id=pause title=\"暂停动画\">Ⅱ</button><button id=next title=\"下一形态\">→</button></div></footer>\n\n"
-  const links=[['/?scroll=career','关于我'],['/music','进入音乐'],['/design','查看作品'],['https://zray-states-of-me.palehedgehog2.chatgpt.site/lab/index.html','进入 Eco Lab']]
+  document.body.innerHTML="<canvas id=air style=\"pointer-events:none\"></canvas><canvas id=scene></canvas><canvas id=intro width=640 height=640></canvas>\n<header><button id=brand title=\"重播开场\"><img src=/wrld/logo.png>ZRay’s Wrld</button><nav></nav><a id=\"lab\" href=\"https://ecolab.zrayswrld8.cn/\">Eco Lab ↗</a></header><div id=\"go\"></div>\n<footer><div id=num></div><div id=hint>拖动旋转　·　滚动切换</div><div id=ctrl><button id=audio hidden title=\"节拍试听\">♫</button><button id=pause title=\"暂停动画\">Ⅱ</button><button id=next title=\"下一形态\">→</button></div></footer>\n\n"
+  const links=[['/?scroll=career','关于我'],['/music','进入音乐'],['/design','查看作品'],['https://ecolab.zrayswrld8.cn/','进入 Eco Lab']]
   const nav=document.querySelector('nav'),go=document.querySelector('#go')
   function syncLink(){
     const i=[...nav.children].findIndex(b=>b.getAttribute('aria-current')==='true')
